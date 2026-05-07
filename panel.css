@@ -1,0 +1,224 @@
+/* Floating trigger button */
+#ytbt-trigger {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 9999;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+#ytbt-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+  background: #cc0000;
+}
+
+#ytbt-trigger.active {
+  background: #272727;
+}
+
+/* Side panel */
+#ytbt-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 100vh;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  border-left: 1px solid #2a2a2a;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -6px 0 32px rgba(0, 0, 0, 0.6);
+}
+
+#ytbt-panel.ytbt-open {
+  transform: translateX(0);
+}
+
+/* Header */
+.ytbt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #2a2a2a;
+  background: #161616;
+  flex-shrink: 0;
+}
+
+.ytbt-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ytbt-icon-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.ytbt-icon-btn:hover {
+  color: #fff;
+  background: #2a2a2a;
+}
+
+/* Toolbar */
+.ytbt-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2a2a2a;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.ytbt-search {
+  flex: 1;
+  min-width: 0;
+  background: #272727;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: #e8e8e8;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+
+.ytbt-search:focus {
+  border-color: #3ea6ff;
+}
+
+.ytbt-search::placeholder {
+  color: #666;
+}
+
+.ytbt-lang {
+  background: #272727;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #e8e8e8;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+.ytbt-btn {
+  background: #272727;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: #e8e8e8;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.ytbt-btn:hover {
+  background: #3a3a3a;
+}
+
+/* Scrollable content */
+.ytbt-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 16px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.ytbt-content::-webkit-scrollbar { width: 4px; }
+.ytbt-content::-webkit-scrollbar-track { background: transparent; }
+.ytbt-content::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 2px; }
+
+/* Paragraph rows */
+.ytbt-para {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #1f1f1f;
+  align-items: flex-start;
+}
+
+.ytbt-para:last-child {
+  border-bottom: none;
+}
+
+/* Timestamp button */
+.ytbt-ts {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #3ea6ff;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 2px;
+  transition: background 0.15s;
+}
+
+.ytbt-ts:hover {
+  background: #1a3a5e;
+}
+
+/* Paragraph text */
+.ytbt-text {
+  margin: 0;
+  line-height: 1.65;
+  color: #d4d4d4;
+  font-size: 14px;
+}
+
+.ytbt-text mark {
+  background: #3b4d00;
+  color: #c8e860;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* State messages */
+.ytbt-loading,
+.ytbt-error,
+.ytbt-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+  font-size: 14px;
+}
+
+.ytbt-error { color: #e55; }
